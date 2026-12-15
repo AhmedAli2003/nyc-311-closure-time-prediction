@@ -1,0 +1,36 @@
+{
+  "source": "NYC Open Data - 311 Service Requests from 2020 to Present (erm2-nwe9)",
+  "api_url": "https://data.cityofnewyork.us/resource/erm2-nwe9.json",
+  "dataset_page": "https://data.cityofnewyork.us/Social-Services/311-Service-Requests-from-2020-to-Present/erm2-nwe9",
+  "terms_of_use": "https://data.cityofnewyork.us/stories/s/Terms-of-Use/k9k7-3cje",
+  "retrieved_at_utc": "2026-12-15T15:36:33+00:00",
+  "period": "created_date in calendar year 2024",
+  "filters": "closed_date IS NOT NULL; complaint_type in list below",
+  "sampling": "unique_key ends with '37' (~1% systematic sample), then at most 40 rows per complaint type per month (random_state=42)",
+  "complaint_types": [
+    "Street Condition",
+    "Street Light Condition",
+    "Traffic Signal Condition",
+    "Water System",
+    "Sewer",
+    "Rodent",
+    "Dirty Condition",
+    "Missed Collection",
+    "Illegal Dumping",
+    "Damaged Tree",
+    "HEAT/HOT WATER",
+    "UNSANITARY CONDITION"
+  ],
+  "fields": [
+    "unique_key",
+    "created_date",
+    "closed_date",
+    "agency",
+    "complaint_type",
+    "borough",
+    "open_data_channel_type"
+  ],
+  "rows_downloaded": 8077,
+  "rows_after_dedup": 8077,
+  "rows_saved": 4624
+}

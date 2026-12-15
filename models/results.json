@@ -1,0 +1,192 @@
+{
+  "cleaning": {
+    "rows_loaded": 4624,
+    "after_dedup": 4624,
+    "negative_durations_removed": 10,
+    "rows_used": 4614
+  },
+  "split": {
+    "train": {
+      "rows": 3236,
+      "from": "2024-01-01",
+      "to": "2024-09-12"
+    },
+    "validation": {
+      "rows": 693,
+      "from": "2024-09-13",
+      "to": "2024-11-06"
+    },
+    "test": {
+      "rows": 685,
+      "from": "2024-11-07",
+      "to": "2024-12-31"
+    }
+  },
+  "validation": [
+    {
+      "model": "Median baseline (no ML)",
+      "features": "-",
+      "target": "-",
+      "MAE": 9.26,
+      "RMSE": 46.72,
+      "mean_signed_error": -8.53,
+      "median_abs_error": 1.19
+    },
+    {
+      "model": "linear",
+      "features": "base",
+      "target": "raw",
+      "MAE": 13.56,
+      "RMSE": 44.3,
+      "mean_signed_error": 0.69,
+      "median_abs_error": 2.84
+    },
+    {
+      "model": "linear",
+      "features": "base",
+      "target": "log",
+      "MAE": 8.68,
+      "RMSE": 45.79,
+      "mean_signed_error": -6.31,
+      "median_abs_error": 1.07
+    },
+    {
+      "model": "linear",
+      "features": "base+borough",
+      "target": "raw",
+      "MAE": 13.71,
+      "RMSE": 44.19,
+      "mean_signed_error": 0.9,
+      "median_abs_error": 3.15
+    },
+    {
+      "model": "linear",
+      "features": "base+borough",
+      "target": "log",
+      "MAE": 8.69,
+      "RMSE": 45.79,
+      "mean_signed_error": -6.32,
+      "median_abs_error": 1.11
+    },
+    {
+      "model": "forest",
+      "features": "base",
+      "target": "raw",
+      "MAE": 14.64,
+      "RMSE": 46.88,
+      "mean_signed_error": 1.94,
+      "median_abs_error": 2.84
+    },
+    {
+      "model": "forest",
+      "features": "base",
+      "target": "log",
+      "MAE": 9.02,
+      "RMSE": 45.37,
+      "mean_signed_error": -5.87,
+      "median_abs_error": 1.15
+    },
+    {
+      "model": "forest",
+      "features": "base+borough",
+      "target": "raw",
+      "MAE": 17.08,
+      "RMSE": 53.08,
+      "mean_signed_error": 5.08,
+      "median_abs_error": 2.81
+    },
+    {
+      "model": "forest",
+      "features": "base+borough",
+      "target": "log",
+      "MAE": 9.22,
+      "RMSE": 45.38,
+      "mean_signed_error": -5.6,
+      "median_abs_error": 1.13
+    }
+  ],
+  "chosen_settings": {
+    "linear": {
+      "features": "base",
+      "log_target": true
+    },
+    "forest": {
+      "features": "base",
+      "log_target": true
+    }
+  },
+  "test": [
+    {
+      "model": "Median baseline (no ML)",
+      "MAE": 8.08,
+      "RMSE": 28.61,
+      "mean_signed_error": -7.33,
+      "median_abs_error": 1.2
+    },
+    {
+      "model": "Linear Regression",
+      "MAE": 7.39,
+      "RMSE": 26.98,
+      "mean_signed_error": -5.38,
+      "median_abs_error": 1.09
+    },
+    {
+      "model": "Random Forest",
+      "MAE": 7.53,
+      "RMSE": 27.2,
+      "mean_signed_error": -5.48,
+      "median_abs_error": 1.17
+    }
+  ],
+  "selected_model": "linear",
+  "fairness_by_borough_test": [
+    {
+      "borough": "BRONX",
+      "count": 145,
+      "MAE": 10.86,
+      "median_abs_error": 1.2,
+      "mean_signed_error": -8.35,
+      "median_actual_days": 1.94
+    },
+    {
+      "borough": "BROOKLYN",
+      "count": 206,
+      "MAE": 5.13,
+      "median_abs_error": 0.98,
+      "mean_signed_error": -3.72,
+      "median_actual_days": 1.59
+    },
+    {
+      "borough": "MANHATTAN",
+      "count": 119,
+      "MAE": 13.14,
+      "median_abs_error": 1.09,
+      "mean_signed_error": -11.05,
+      "median_actual_days": 1.55
+    },
+    {
+      "borough": "QUEENS",
+      "count": 161,
+      "MAE": 3.77,
+      "median_abs_error": 1.14,
+      "mean_signed_error": -1.5,
+      "median_actual_days": 1.54
+    },
+    {
+      "borough": "STATEN ISLAND",
+      "count": 52,
+      "MAE": 4.89,
+      "median_abs_error": 0.83,
+      "mean_signed_error": -2.88,
+      "median_actual_days": 0.89
+    },
+    {
+      "borough": "UNKNOWN",
+      "count": 2,
+      "MAE": 1.48,
+      "median_abs_error": 1.48,
+      "mean_signed_error": -0.4,
+      "median_actual_days": 5.43
+    }
+  ]
+}
